@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectroShop | Modern Electronics Store</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">Electro<span>Shop</span></a>
+
+        <nav class="nav">
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-right">
+          <div class="search-box">
+            <input
+              type="text"
+              placeholder="Search electronics..."
+              class="search-input"
+            />
+            <i class="fas fa-search"></i>
+          </div>
+
+          <a href="cart.html" class="cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </a>
+
+          <div class="auth-links">
+            <a href="login.html" class="btn-small">Login</a>
+            <a href="signup.html" class="btn-small outline">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p class="small">Have questions? Send us a message and we'll reply within 24 hours.</p>
+
+      <!-- CONTACT FORM -->
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" required class="input">
+        <input type="email" placeholder="Email" required class="input">
+        <input type="text" placeholder="Phone (optional)" class="input">
+        <textarea placeholder="Message" rows="6" required class="input"></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+  </section>
+
+  <!-- MAP SECTION -->
+<div class="contact-map" style="margin:50px 0; max-width:1000px; height:400px; border-radius:8px; overflow:hidden;">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.3297845664354!2d36.82194641532377!3d-1.2920656361016292!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f173e0c1b8f21%3A0x6c1e94e9f4a4b6c2!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2sus!4v1698012345678!5m2!1sen!2sus" 
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-col">
+        <h3>ElectroShop</h3>
+        <p>
+          Your trusted source for electronics, gadgets, and accessories. Stay
+          connected with the future.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p><i class="fas fa-envelope"></i> support@electroshop.com</p>
+        <p><i class="fas fa-phone"></i> +254 712 345 678</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 ElectroShop. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Message sent! We will respond to your email.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

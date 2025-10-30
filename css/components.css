@@ -1,0 +1,80 @@
+/* components.css */
+
+/* === BUTTONS === */
+.btn {
+    background: var(--burgundy);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+  
+  /* === PRODUCT CARD === */
+  .product {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    text-align: center;
+    padding: 1rem;
+  }
+  .product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 0.5rem;
+  }
+  .product h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .product p {
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+  }
+  
+  /* === FORMS === */
+  form {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    margin: 2rem auto;
+  }
+  form input {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+  }
+  form button {
+    width: 100%;
+  }
+  
+  /* === TOAST === */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--burgundy);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.4s;
+    z-index: 1000;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  

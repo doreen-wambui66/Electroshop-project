@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroShop | Shop</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Electro<span>Shop</span></a>
+
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html" class="active">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input
+            type="text"
+            placeholder="Search electronics..."
+            class="search-input"
+          />
+          <i class="fas fa-search"></i>
+        </div>
+
+        <a href="cart.html" class="cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+
+        <div class="auth-links">
+          <a href="login.html" class="btn-small">Login</a>
+          <a href="signup.html" class="btn-small outline">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Shop the Latest Electronics</h1>
+     
+    </div>
+  </section>
+
+  <!-- ===== SHOP LAYOUT ===== -->
+  <main class="shop-layout container">
+
+    <!-- ===== FILTER SIDEBAR ===== -->
+    <aside class="filters">
+      <h3>Filters</h3>
+
+      <!-- Category -->
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label><input type="checkbox" class="filter-category" value="Laptops"> Laptops</label>
+        <label><input type="checkbox" class="filter-category" value="Phones"> Phones</label>
+        <label><input type="checkbox" class="filter-category" value="Accessories"> Accessories</label>
+        <label><input type="checkbox" class="filter-category" value="Smart Devices"> Smart Devices</label>
+      </div>
+
+      <!-- Price -->
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <input type="range" id="priceRange" min="10000" max="200000" value="200000" step="5000">
+<span id="priceValue">KSh 200,000</span>
+      </div>
+
+      <!-- Color -->
+      <div class="filter-group">
+        <h4>Color</h4>
+        <div class="color-options">
+          <span class="color" data-color="black"></span>
+          <span class="color" data-color="white"></span>
+          <span class="color" data-color="silver"></span>
+          <span class="color" data-color="blue"></span>
+        </div>
+      </div>
+
+      <!-- Brand -->
+      <div class="filter-group">
+        <h4>Brand</h4>
+        <select id="brandFilter">
+          <option value="all">All Brands</option>
+          <option value="Apple">Apple</option>
+          <option value="Samsung">Samsung</option>
+          <option value="HP">HP</option>
+          <option value="Dell">Dell</option>
+          <option value="Sony">Sony</option>
+        </select>
+      </div>
+
+      <!-- Sort -->
+      <div class="filter-group">
+        <h4>Sort By</h4>
+        <select id="sortBy">
+          <option value="default">Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </aside>
+
+   <!-- ===== PRODUCTS GRID ===== -->
+<section class="product-grid" id="product-list">
+
+  <!-- ====== LAPTOPS ====== -->
+  <div class="product-card" data-category="Laptops" data-brand="HP">
+    <img src="img/HP Pavilion Laptop.jpg" alt="HP Pavilion">
+    <h3>HP Pavilion Laptop</h3>
+    <div class="rating">★★★★☆</div>
+    <p class="price">KSh 93,600 <span class="old-price">KSh 117,000</span></p>
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details" data-id="1">View Details</button>
+      <i class="fa-regular fa-heart wishlist-icon"></i>
+    </div>
+  </div>
+
+  <div class="product-card" data-category="Laptops" data-brand="Dell">
+    <img src="img/Dell Inspiron 15.jpg" alt="Dell Inspiron">
+    <h3>Dell Inspiron 15</h3>
+    <div class="rating">★★★★★</div>
+    <p class="price">KSh 110,500 <span class="old-price">KSh 123,500</span></p>
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details" data-id="2">View Details</button>
+      <i class="fa-regular fa-heart wishlist-icon"></i>
+    </div>
+  </div>
+
+  <div class="product-card" data-category="Laptops" data-brand="Apple">
+    <img src="img/MacBook Air M2.jpg" alt="MacBook Air">
+    <h3>MacBook Air M2</h3>
+    <div class="rating">★★★★★</div>
+    <p class="price">KSh 156,000 <span class="old-price">KSh 175,500</span></p>
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details" data-id="3">View Details</button>
+      <i class="fa-regular fa-heart wishlist-icon"></i>
+    </div>
+  </div>
+
+  <div class="product-card" data-category="Laptops" data-brand="Lenovo">
+    <img src="img/Lenovo ThinkPad E14.avif" alt="Lenovo ThinkPad">
+    <h3>Lenovo ThinkPad E14</h3>
+    <div class="rating">★★★★☆</div>
+    <p class="price">KSh 89,700 <span class="old-price">KSh 106,600</span></p>
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details" data-id="4">View Details</button>
+      <i class="fa-regular fa-heart wishlist-icon"></i>
+    </div>
+  </div>
+
+  <!-- ====== PHONES ====== -->
+  <div class="product-card" data-category="Phones" data-brand="Samsung">
+    <img src="img/Samsung Galaxy S23.jpg" alt="Samsung Galaxy S23">
+    <h3>Samsung Galaxy S23</h3>
+    <div class="rating">★★★★★</div>
+    <p class="price">KSh 127,400 <span class="old-price">KSh 143,000</span></p>
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details" data-id="5">View Details</button>
+      <i class="fa-regular fa-heart wishlist-icon"></i>
+    </div>
+  </div>
+
+  <div class="product-card" data-category="Phones" data-brand="Apple">
+    <img src="img/iPhone 14 Pro.jpg" alt="iPhone 14 Pro">
+    <h3>iPhone 14 Pro</h3>
+    <div class="rating">★★★★★</div>
+    <p class="price">KSh 175,500 <span class="old-price">KSh 195,000</span></p>
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details" data-id="6">View Details</button>
+      <i class="fa-regular fa-heart wishlist-icon"></i>
+    </div>
+  </div>
+
+  <div class="product-card" data-category="Phones" data-brand="Infinix">
+    <img src="img/Infinix Note 30.webp" alt="Infinix Note 30">
+    <h3>Infinix Note 30</h3>
+    <div class="rating">★★★★☆</div>
+    <p class="price">KSh 31,200 <span class="old-price">KSh 39,000</span></p>
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details" data-id="7">View Details</button>
+      <i class="fa-regular fa-heart wishlist-icon"></i>
+    </div>
+  </div>
+
+  <div class="product-card" data-category="Phones" data-brand="Tecno">
+    <img src="img/istockphoto-2133287186-612x612.webp" alt="Tecno Camon 30">
+    <h3>Tecno Camon 30</h3>
+    <div class="rating">★★★★☆</div>
+    <p class="price">KSh 36,400 <span class="old-price">KSh 45,500</span></p>
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details" data-id="8">View Details</button>
+      <i class="fa-regular fa-heart wishlist-icon"></i>
+    </div>
+  </div>
+</section>
+
+
+
+      <!-- Add 19+ more product cards (use same structure, different data) -->
+    </section>
+  </main>
+
+  <!-- ===== PAGINATION ===== -->
+  <div class="pagination">
+    <button class="page-btn active">1</button>
+    <button class="page-btn">2</button>
+    <button class="page-btn">3</button>
+    <button class="page-btn">Next</button>
+  </div>
+
+ <!-- ===== PRODUCT MODAL (Quick View) ===== -->
+<div id="product-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="modal-body">
+      <img id="modal-img" src="" alt="Product Image">
+
+      <div class="modal-info">
+        <h2 id="modal-name">Product Name</h2>
+
+        <div class="rating" id="modal-rating">★★★★☆</div>
+        <p id="modal-price" class="modal-price">KSh 0.00</p>
+
+        <p id="modal-description">
+          This high-quality electronic device offers outstanding performance, sleek
+          design, and long-term durability — engineered to deliver exceptional
+          results whether for work, gaming, or entertainment.
+        </p>
+
+        <hr class="modal-divider">
+
+        <!-- ===== PRODUCT SPECIFICATIONS ===== -->
+        <div class="modal-specs">
+          <h3>Key Specifications</h3>
+          <ul>
+            <li><strong>Processor:</strong> Intel Core i7 / Apple M2 / Snapdragon 8 Gen 2</li>
+            <li><strong>Memory:</strong> 16GB DDR4 RAM</li>
+            <li><strong>Storage:</strong> 512GB SSD / 256GB Internal Storage</li>
+            <li><strong>Display:</strong> 15.6" Full HD / Retina / AMOLED</li>
+            <li><strong>Battery Life:</strong> Up to 12 hours of continuous use</li>
+            <li><strong>Connectivity:</strong> Wi-Fi 6, Bluetooth 5.2, USB-C</li>
+            <li><strong>Operating System:</strong> Windows 11 / macOS / Android 14</li>
+          </ul>
+        </div>
+
+        <hr class="modal-divider">
+
+        <!-- ===== PRODUCT FEATURES ===== -->
+        <div class="modal-features">
+          <h3>Highlighted Features</h3>
+          <ul>
+            <li>Ultra-fast processing and smooth multitasking.</li>
+            <li>Elegant design with durable materials.</li>
+            <li>Energy-efficient technology to maximize battery life.</li>
+            <li>High-quality display for vivid colors and clarity.</li>
+            <li>Built-in advanced security features.</li>
+          </ul>
+        </div>
+
+        <hr class="modal-divider">
+
+        <!-- ===== CUSTOMER REVIEWS ===== -->
+        <div class="modal-reviews">
+          <h3>Customer Reviews</h3>
+          <p><em>"Absolutely worth every coin! Super fast and reliable device."</em> – Faith M.</p>
+          <p><em>"The design and battery life exceeded my expectations!"</em> – Kevin O.</p>
+          <p><em>"Perfect for productivity and entertainment on the go."</em> – Mercy N.</p>
+        </div>
+
+        <hr class="modal-divider">
+
+        <!-- ===== ACTION BUTTONS ===== -->
+        <div class="modal-actions">
+          <button class="btn add-to-cart"> Add to Cart</button>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- ===== RECENTLY VIEWED ===== -->
+  <section class="recently-viewed container">
+    <h3>Recently Viewed</h3>
+    <div class="recent-grid" id="recent-products">
+      <!-- Filled dynamically -->
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-col">
+        <h3>ElectroShop</h3>
+        <p>Your trusted source for electronics, gadgets, and accessories.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p><i class="fas fa-envelope"></i> support@electroshop.com</p>
+        <p><i class="fas fa-phone"></i> +254 712 345 678</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 ElectroShop. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
