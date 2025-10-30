@@ -27,8 +27,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // AUTHENTICATION CHECK
   // =========================
   function checkAuthentication() {
-    const loggedInUser = sessionStorage.getItem('es_logged_in_user');
-    return loggedInUser !== null;
+    // Check both sessionStorage and localStorage for "Remember me" functionality
+    const sessionUser = sessionStorage.getItem('es_logged_in_user');
+    const localUser = localStorage.getItem('es_logged_in_user');
+    return sessionUser !== null || localUser !== null;
+  }
+
+  function getLoggedInUser() {
+    const sessionUser = sessionStorage.getItem('es_logged_in_user');
+    const localUser = localStorage.getItem('es_logged_in_user');
+    return sessionUser || localUser;
   }
 
   function redirectToLogin() {
@@ -39,22 +47,34 @@ document.addEventListener("DOMContentLoaded", () => {
   // Update header based on auth status
   function updateAuthUI() {
     const authLinks = document.querySelector('.auth-links');
-    const loggedInUser = sessionStorage.getItem('es_logged_in_user');
+    const loggedInUserData = getLoggedInUser();
     
-    if (authLinks && loggedInUser) {
-      const user = JSON.parse(loggedInUser);
-      authLinks.innerHTML = `
-        <span style="color: white; margin-right: 1rem;">Hello, ${user.name.split(' ')[0]}</span>
-        <a href="#" class="btn-small" id="logoutBtn">Logout</a>
-      `;
-      
-      // Add logout handler
-      document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        sessionStorage.removeItem('es_logged_in_user');
-        alert('Logged out successfully!');
-        window.location.href = 'index.html';
-      });
+    if (authLinks && loggedInUserData) {
+      try {
+        const user = JSON.parse(loggedInUserData);
+        authLinks.innerHTML = `
+          <span style="color: white; margin-right: 1rem;">Hello, ${user.name.split(' ')[0]}</span>
+          <a href="#" class="btn-small" id="logoutBtn">Logout</a>
+        `;
+        
+        // Add logout handler
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          // Clear all auth and cart data
+          sessionStorage.removeItem('es_logged_in_user');
+          sessionStorage.removeItem('es_token');
+          sessionStorage.removeItem('cart');
+          sessionStorage.removeItem('credits');
+          localStorage.removeItem('es_logged_in_user');
+          localStorage.removeItem('es_token');
+          
+          alert('Logged out successfully!');
+          window.location.href = 'index.html';
+        });
+      } catch (error) {
+        console.error('Error parsing user data:', error);
+      }
     }
   }
 
@@ -204,6 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Check authentication on cart page
     if (!checkAuthentication()) {
       redirectToLogin();
+      return;
     }
 
     const cartTable = document.getElementById("cart-items");
@@ -330,6 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Check authentication on checkout page
     if (!checkAuthentication()) {
       redirectToLogin();
+      return;
     }
 
     const checkoutItems = document.getElementById("checkout-items");
@@ -522,6 +544,7 @@ document.addEventListener("DOMContentLoaded", () => {
     priceValue.textContent = formatPrice(parseFloat(priceRange.value));
   }
 
+   
   // =========================
   // PRODUCT MODAL
   // =========================

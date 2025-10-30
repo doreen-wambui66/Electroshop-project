@@ -120,7 +120,47 @@
       <p>&copy; 2025 ElectroShop. All Rights Reserved.</p>
     </div>
   </footer>
-
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const token = localStorage.getItem('es_token');
+      if (!token) {
+        alert("Please log in to checkout.");
+        window.location.href = "login.html";
+      }
+    
+      // Load cart items from localStorage
+      const cart = JSON.parse(localStorage.getItem('cart') || "[]");
+      const checkoutItems = document.getElementById("checkout-items");
+      const totalEl = document.getElementById("checkout-total");
+    
+      if (cart.length === 0) {
+        checkoutItems.innerHTML = "<p>Your cart is empty.</p>";
+        totalEl.textContent = "0";
+        return;
+      }
+    
+      let total = 0;
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("checkout-item");
+        div.innerHTML = `
+          <p>${item.name} (x${item.quantity}) - KSh ${item.price * item.quantity}</p>
+        `;
+        checkoutItems.appendChild(div);
+        total += item.price * item.quantity;
+      });
+    
+      totalEl.textContent = `KSh ${total.toLocaleString()}`;
+    
+      // Mock pay button
+      document.getElementById("pay-btn").addEventListener("click", () => {
+        alert("Payment successful! Order placed.");
+        localStorage.removeItem("cart");
+        window.location.href = "index.html";
+      });
+    });
+    </script>
+    
   <!-- JS -->
   <script src="js/main.js"></script>
 </body>

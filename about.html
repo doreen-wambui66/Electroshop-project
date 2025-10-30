@@ -19,6 +19,366 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+/* ===== RESET & GLOBAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f9f9f9;
+  color: #222;
+  line-height: 1.6;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.logo span {
+  color: #0077ff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  font-weight: 500;
+  color: #333;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #0077ff;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Search box */
+.search-box {
+  position: relative;
+}
+
+.search-input {
+  padding: 0.5rem 2rem 0.5rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.search-box i {
+  position: absolute;
+  right: 10px;
+  top: 9px;
+  color: #555;
+}
+
+/* Cart */
+.cart {
+  position: relative;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background: #0077ff;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 2px 5px;
+  border-radius: 50%;
+}
+
+/* Auth Buttons */
+.btn-small {
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  border: none;
+  background: #0077ff;
+  color: #fff;
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+
+.btn-small.outline {
+  background: transparent;
+  border: 1px solid #0077ff;
+  color: #0077ff;
+}
+
+.btn-small:hover {
+  background: #005bcc;
+  color: #fff;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+  display: flex;
+  justify-content: center;  /* centers horizontally */
+  align-items: center;      /* centers vertically */
+  height: 100px;            /* adjust to your layout */
+  background-color: #f2faff; /* optional background */
+  text-align: center;
+}
+
+.hero-section h1 {
+  font-size: 42px;
+  color: #003b5b;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about-section {
+  padding: 5rem 0;
+  background: #fff;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  color: #0077ff;
+  margin-bottom: 1rem;
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+  color: #555;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: #0077ff;
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #005bcc;
+}
+
+/* ===== FEATURES ===== */
+.features-section {
+  background: #f5f5f5;
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.feature-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-8px);
+}
+
+.feature-box i {
+  font-size: 2rem;
+  color: #0077ff;
+  margin-bottom: 1rem;
+}
+
+/* ===== STATS SECTION ===== */
+.stats-section {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  padding: 5rem 0;
+  color: #fff;
+  text-align: center;
+}
+
+.stats-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: #f5f5f5
+
+}
+
+.stats-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+}
+
+.stat-item h3 {
+  font-size: 2.5rem;
+  color: #0077ff;
+}
+
+.stat-item p {
+  font-weight: 500;
+  color: #0077ff;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-section {
+  padding: 5rem 0;
+  background: #fff;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.testimonial {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.testimonial:hover {
+  transform: translateY(-8px);
+}
+
+.testimonial img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.testimonial p {
+  font-style: italic;
+  color: #444;
+  margin-bottom: 1rem;
+}
+
+.testimonial h4 {
+  color: #0077ff;
+}
+
+footer {
+  background: #003b5b;
+  color: #fff;
+  padding: 60px 0 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.footer-col h3 {
+  margin-bottom: 15px;
+}
+
+.footer-col p,
+.footer-col ul li a {
+  color: #d3e5ee;
+  font-size: 14px;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #004b6f;
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .newsletter-grid {
+    flex-direction: column;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+
+    </style>
   </head>
   <body>
     <!-- ===== HEADER ===== -->
@@ -60,11 +420,11 @@
 
 
     <!-- HERO SECTION -->
-<section class="hero-section" style="background-image: url('images/about-bg.jpg');">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="hero-content text-center">
-      <h1>About ElectroShop</h1>
+<!-- REPLACE YOUR HERO SECTION WITH THIS (no CSS changes) -->
+<section class="hero-section" style="background-image: url('images/about-bg.jpg'); background-size: cover; background-position: center;">
+  <h1>About ElectroShop</h1>
+</section>
+
       
     </div>
   </div>
@@ -74,7 +434,7 @@
 <section class="about-section">
   <div class="container about-grid">
     <div class="about-image">
-      <img src="images/about-electronics.jpg" alt="About ElectroShop">
+      <img src="img/Electroshop image 2.jpg" alt="About ElectroShop">
     </div>
     <div class="about-text">
       <h2>Powering Your Digital Lifestyle</h2>
@@ -155,44 +515,42 @@
   <div class="container">
     <div class="section-title text-center">
       <h2>What Our Customers Say</h2>
-      <p>Real feedback from tech enthusiasts across Kenya and beyond.</p>
+      <p>Real experiences from customers across Kenya who’ve trusted ElectroShop.</p>
     </div>
+
     <div class="testimonials-grid">
       <div class="testimonial">
-        <img src="images/person_1.jpg" alt="Customer 1">
-        <p>“ElectroShop is my go-to store. Fast shipping, legit products, and unbeatable prices!”</p>
+        
+        <p>“Ordered a pair of headphones on a Sunday night and got them delivered to Nakuru on Tuesday morning. Sound quality is solid, and the packaging was neat. Definitely buying again.”</p>
         <h4>John Mwangi</h4>
-        <span>Software Developer</span>
+        <span>Software Engineer, Nakuru</span>
       </div>
+
       <div class="testimonial">
-        <img src="images/person_2.jpg" alt="Customer 2">
-        <p>“Bought my phone here — smooth process and excellent customer care. Highly recommended!”</p>
+        
+        <p>“Wasn’t sure if online stores could be trusted, but ElectroShop really came through. I got my Samsung Galaxy on time, exactly as described, and their customer support actually responds!”</p>
         <h4>Faith Njeri</h4>
-        <span>Tech Enthusiast</span>
+        <span>Student, Nairobi</span>
       </div>
+
       <div class="testimonial">
-        <img src="images/person_3.jpg" alt="Customer 3">
-        <p>“Best place to find new gadgets without worrying about quality or fake products.”</p>
+        
+        <p>“I bought a gaming mouse and keyboard combo from here, and the quality blew me away for that price. You can tell these guys care about selling legit stuff.”</p>
         <h4>Brian Otieno</h4>
-        <span>Content Creator</span>
+        <span>Content Creator, Kisumu</span>
+      </div>
+
+      <div class="testimonial">
+        
+        <p>“My laptop charger got delivered within 24 hours to Embu — exactly what I needed for class. It’s rare to find such quick and honest service.”</p>
+        <h4>Mercy Karimi</h4>
+        <span>University Student, Embu</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section class="newsletter-section">
-  <div class="container newsletter-grid">
-    <div class="newsletter-text">
-      <h2>Stay Updated</h2>
-      <p>Subscribe to get updates on the latest gadgets, offers, and tech news.</p>
-    </div>
-    <form class="newsletter-form">
-      <input type="email" placeholder="Enter your email" required>
-      <button type="submit">Subscribe</button>
-    </form>
-  </div>
-</section>
+
 
 <script>
   // Simple counter animation

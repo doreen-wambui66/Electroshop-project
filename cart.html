@@ -120,6 +120,22 @@
       <p>&copy; 2025 ElectroShop. All Rights Reserved.</p>
     </div>
   </footer>
+<script>
+ 
+document.addEventListener("DOMContentLoaded", () => {
+  const token = localStorage.getItem('es_token');
+  if (!token) {
+    alert("Please log in to continue shopping.");
+    window.location.href = "login.html";
+  }
+
+  // Proceed to Checkout
+  document.querySelector(".btn-checkout")?.addEventListener("click", () => {
+    window.location.href = "checkout.html";
+  });
+});
+</script>
+
 
   <!-- JS -->
   <script src="js/main.js"></script>

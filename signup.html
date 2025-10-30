@@ -33,7 +33,7 @@
       <form id="signupForm" class="auth-form">
         <input name="name" placeholder="Full Name" required class="input">
         <input type="email" name="email" placeholder="Email" required class="input">
-        <input name="phone" placeholder="Phone (for simulated payments)" required class="input">
+        <input name="phone" placeholder="Phone (optional)" class="input">
       
         <div class="password-field">
           <input 
@@ -45,12 +45,10 @@
             class="input"
             minlength="8"
             maxlength="20"
-            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&_])[A-Za-z\d@$!%*?#&_]{8,20}$"
-            title="Password must include 8–20 characters, with uppercase, lowercase, number, and special character."
           >
           <i class="fa fa-eye toggle-password" data-target="password"></i>
         </div>
-      
+        
         <div class="password-field">
           <input 
             type="password" 
@@ -63,10 +61,8 @@
           <i class="fa fa-eye toggle-password" data-target="confirmPassword"></i>
         </div>
       
-        <button class="btn">Sign Up</button>
+        <button type="submit" class="btn" id="signupBtn">Sign Up</button>
       </form>
-      
-      
 
       <p class="auth-footer">
         Already have an account? <a href="login.html">Login here</a>
@@ -85,65 +81,94 @@
   <script>
     const signupForm = document.getElementById('signupForm');
     const successMsg = document.getElementById('successMsg');
-    
-    // Create inline error element
+    const signupBtn = document.getElementById('signupBtn');
+
     const errorMsg = document.createElement('p');
     errorMsg.className = 'error-msg';
+    errorMsg.style.color = 'red';
+    errorMsg.style.marginBottom = '1rem';
     signupForm.prepend(errorMsg);
-    
-    signupForm.addEventListener('submit', async (e) => {
+
+    // Frontend-only signup (no backend)
+    signupForm.addEventListener('submit', (e) => {
       e.preventDefault();
       errorMsg.textContent = '';
       successMsg.style.display = 'none';
-    
+
+      // Disable button to prevent multiple submissions
+      signupBtn.disabled = true;
+      signupBtn.textContent = 'Creating account...';
+
       const formData = new FormData(signupForm);
       const name = formData.get('name').trim();
       const email = formData.get('email').trim();
-      const phone = formData.get('phone').trim(); // optional for your backend
+      const phone = formData.get('phone').trim();
       const password = formData.get('password').trim();
       const confirmPassword = formData.get('confirmPassword').trim();
-    
+
+      // Validation
       if (!name || !email || !password || !confirmPassword) {
         errorMsg.textContent = 'Please fill in all required fields.';
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Sign Up';
         return;
       }
-    
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        errorMsg.textContent = 'Please enter a valid email address.';
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Sign Up';
+        return;
+      }
+
+      // Password strength validation
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&_])[A-Za-z\d@$!%*?#&_]{8,20}$/;
+      if (!passwordRegex.test(password)) {
+        errorMsg.textContent = 'Password must be 8-20 characters with uppercase, lowercase, number, and special character (@$!%*?#&_).';
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Sign Up';
+        return;
+      }
+
+      // Password match validation
       if (password !== confirmPassword) {
         errorMsg.textContent = 'Passwords do not match.';
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Sign Up';
         return;
       }
-    
-      try {
-        const res = await fetch('http://localhost:5000/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, password })
-        });
-    
-        const result = await res.json();
-    
-        if (!res.ok) {
-          errorMsg.textContent = result.message || 'Registration failed';
-          return;
-        }
-    
-        // Save token for future requests
-        localStorage.setItem('es_token', result.token);
-    
-        // Show success and redirect
-        successMsg.style.display = 'block';
-        signupForm.reset();
-        setTimeout(() => {
-          window.location.href = 'login.html';
-        }, 2000);
-    
-      } catch (err) {
-        console.error(err);
-        errorMsg.textContent = 'Network error. Try again.';
+
+      // Check if email already exists
+      const existingUsers = JSON.parse(localStorage.getItem('es_users') || '[]');
+      const emailExists = existingUsers.some(user => user.email === email);
+      if (emailExists) {
+        errorMsg.textContent = 'Email is already registered. Please login instead.';
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Sign Up';
+        return;
       }
+
+      // Save user with hashed password (basic encoding for demo)
+      const newUser = { 
+        name, 
+        email, 
+        phone,
+        passwordHash: btoa(password) // Basic encoding
+      };
+      existingUsers.push(newUser);
+      localStorage.setItem('es_users', JSON.stringify(existingUsers));
+
+      // Show success and redirect
+      successMsg.style.display = 'block';
+      signupForm.reset();
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
     });
-    
-    // Password toggle
+
+    // Password toggle functionality
     document.querySelectorAll('.toggle-password').forEach(icon => {
       icon.addEventListener('click', () => {
         const target = document.getElementById(icon.dataset.target);
@@ -153,8 +178,6 @@
         icon.classList.toggle('fa-eye-slash');
       });
     });
-    </script>
-    
-
+  </script>
 </body>
 </html>
